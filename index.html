@@ -78,13 +78,19 @@ td.sum{font-weight:400}
 td.raw{color:var(--tx2);cursor:pointer}
 td.raw .clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 td.raw.open .clip{display:block;white-space:pre-wrap}
+.pager{display:flex;justify-content:center;align-items:center;gap:4px;margin-top:16px;flex-wrap:wrap}
+.pager button{min-width:34px;height:34px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--tx2);font-size:13px;cursor:pointer}
+.pager button:hover:not(:disabled){border-color:var(--main);color:var(--main)}
+.pager button.on{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager .info{margin-left:10px;font-size:12px;color:var(--tx3)}
 .more{display:block;margin:12px auto 0;background:#fff;border:1px solid var(--line);border-radius:8px;height:36px;padding:0 18px;font-size:13px;color:var(--tx2);cursor:pointer}
 .more[hidden]{display:none}
 .empty{padding:30px;text-align:center;color:var(--tx3)}
 .foot{margin-top:6px;font-size:12px;color:var(--tx3);line-height:1.7}
 #msg{padding:60px 0;text-align:center;color:var(--tx2)}
-@media (max-width:1100px){.app{grid-template-columns:1fr}@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.kwwrap{grid-template-columns:1fr}}
-@media print{@page{size:A4 landscape;margin:8mm}</style>
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}.grid2,.kwwrap{grid-template-columns:1fr}}
+@media print{@page{size:A4 landscape;margin:8mm}.tools .btn,.tools select,.filters,.more,.pager{display:none!important}.wrap{padding:0;max-width:none}body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.card,.kpi,tr,section.sec{break-inside:avoid}td.raw .clip{display:block}.chart{height:220px}}</style>
 </head>
 <body>
 <div class="app">
@@ -123,14 +129,14 @@ td.raw.open .clip{display:block;white-space:pre-wrap}
 <section class="sec" id="s5"><div class="sh"><span class="no">05</span><h2>강의 후기</h2><small>강사·과목별</small></div>
   <p class="lead" id="lead5"></p>
   <div class="card"><h3>강사·과목별 강의 후기</h3><div class="legend" id="lg5"></div><div class="chart"><canvas id="c5" role="img" aria-label="강사 과목별 후기 건수"></canvas></div></div></section>
-<section class="sec" id="s6"><div class="sh"><span class="no">06</span><h2>의견 목록</h2><small>원문을 누르면 전체가 펼쳐집니다</small></div>
+<section class="sec" id="s6"><div class="sh"><span class="no">06</span><h2>의견 목록</h2><small>한 페이지에 10건씩 보이고, 원문을 누르면 전체가 펼쳐집니다</small></div>
   <div class="card">
   <div class="filters">
     <select id="fM" aria-label="월"></select><select id="fC" aria-label="분류"></select><select id="fS" aria-label="세부 내용"></select><select id="fW" aria-label="작성자"></select><select id="fK" aria-label="키워드"></select>
     <input id="fQ" placeholder="요약·원문 검색" aria-label="검색"><span class="cnt" id="fN"></span>
   </div>
   <div id="list"></div>
-  <button class="more" id="more" type="button" hidden>더 보기</button>
+  <div class="pager" id="pager"></div>
   </div>
   <p class="foot" id="foot"></p></section>
 </main>
@@ -154,7 +160,7 @@ var THEME = THEMES[(location.search.match(/[?&]theme=(\d)/) || [])[1] || 3] || T
 var GRY = '#C9CDD4';
 var CCOL = {'강의': THEME.main, '학습 서비스': THEME.mid, '사이트 개선': THEME.light, '오류·불만': THEME.point, '기타': GRY};
 var B = THEME.main, L = THEME.light, GR = '#EEF0F3';
-var DATA = null, SEL = '', charts = {}, shown = 30;
+var DATA = null, SEL = '', charts = {}, page = 1, PER = 10, PRINTALL = false;
 var $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
 var pct = function (a, b) { return b ? (100 * a / b).toFixed(1) : '0.0'; };
@@ -197,13 +203,12 @@ function init() {
   $('sel').innerHTML = ms.slice().reverse().map(function (m) { return '<option value="' + m.id + '">' + m.id.slice(0, 4) + '년 ' + m.name + '</option>'; }).join('') + '<option value="all">전체 기간</option>';
   SEL = ms[ms.length - 1].id; $('sel').value = SEL;
   $('upd').textContent = DATA.updatedAt ? DATA.updatedAt + ' 갱신' : '';
-  $('sel').onchange = function () { SEL = this.value; $('fM').value = SEL; shown = 30; render(); };
-  ['fM', 'fC', 'fW'].forEach(function (k) { $(k).onchange = function () { shown = 30; if (k !== 'fW') fillSub(); renderList(); }; });
-  $('fS').onchange = function () { shown = 30; renderList(); };
+  $('sel').onchange = function () { SEL = this.value; $('fM').value = SEL; page = 1; render(); };
+  ['fM', 'fC', 'fW'].forEach(function (k) { $(k).onchange = function () { page = 1; if (k !== 'fW') fillSub(); renderList(); }; });
+  $('fS').onchange = function () { page = 1; renderList(); };
   $('fK').innerHTML = '<option value="">키워드 전체</option>' + kwNames().map(function (k) { return '<option>' + esc(k) + '</option>'; }).join('');
-  $('fK').onchange = function () { shown = 30; renderList(); renderKw(stats()); };
-  $('fQ').oninput = function () { shown = 30; renderList(); };
-  $('more').onclick = function () { shown += 30; renderList(); };
+  $('fK').onchange = function () { page = 1; renderList(); renderKw(stats()); };
+  $('fQ').oninput = function () { page = 1; renderList(); };
   $('fM').innerHTML = ms.slice().reverse().map(function (m) { return '<option value="' + m.id + '">' + m.name + '</option>'; }).join('') + '<option value="all">전체 월</option>';
   $('fM').value = SEL;
   $('fC').innerHTML = '<option value="">분류 전체</option>' + CATS.map(function (c) { return '<option>' + c + '</option>'; }).join('');
@@ -213,6 +218,8 @@ function init() {
   $('lg2').innerHTML = CATS.map(function (c) { return '<span><i style="background:' + CCOL[c] + '"></i>' + c + '</span>'; }).join('');
   $('btnPrint').onclick = function () { window.print(); };
   $('btnPpt').onclick = savePpt;
+  window.addEventListener('beforeprint', function () { PRINTALL = true; renderList(); });
+  window.addEventListener('afterprint', function () { PRINTALL = false; renderList(); });
   window.addEventListener('beforeprint', function () { Object.keys(charts).forEach(function (k) { charts[k].resize(); }); });
   $('msg').hidden = true; $('main').hidden = false;
   fillSub(); render();
@@ -323,7 +330,7 @@ function renderKw(S) {
     var k = b.getAttribute('data-k'), on = $('fK').value === k;
     $('fK').value = on ? '' : k;
     if (!on) { $('fM').value = S.all ? 'all' : S.cur.id; $('fC').value = ''; fillSub(); $('fS').value = ''; }
-    shown = 30; renderList(); renderKw(S);
+    page = 1; renderList(); renderKw(S);
     if (!on) $('list').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }; });
   var ms = DATA.months, win = S.all ? ms.slice(-6) : ms.slice(Math.max(0, S.idx - 5), S.idx + 1), top = K.order.slice(0, 8);
@@ -355,13 +362,25 @@ function filtered() {
 function renderList() {
   var rows = filtered();
   $('fN').textContent = rows.length + '건';
-  if (!rows.length) { $('list').innerHTML = '<div class="empty">조건에 맞는 의견이 없습니다.</div>'; $('more').hidden = true; return; }
-  var show = rows.slice(0, shown);
+  if (!rows.length) { $('list').innerHTML = '<div class="empty">조건에 맞는 의견이 없습니다.</div>'; $('pager').innerHTML = ''; return; }
+  var pages = Math.ceil(rows.length / PER); if (page > pages) page = pages; if (page < 1) page = 1;
+  var show = PRINTALL ? rows : rows.slice((page - 1) * PER, page * PER);
   $('list').innerHTML = '<table><colgroup><col style="width:60px"><col style="width:100px"><col style="width:150px"><col style="width:70px"><col style="width:250px"><col></colgroup>' +
     '<tr><th>월</th><th>분류</th><th>세부 내용</th><th>작성자</th><th>요약</th><th>원문</th></tr>' +
     show.map(function (x) { return '<tr><td>' + esc(mname(x.m)) + '</td><td><span class="cat">' + esc(x.cat) + '</span></td><td>' + esc(x.sub) + '</td><td>' + esc(x.who) + '</td><td class="sum">' + esc(x.sum) + '</td><td class="raw"><div class="clip">' + esc(x.raw) + '</div></td></tr>'; }).join('') + '</table>';
   $('list').querySelectorAll('td.raw').forEach(function (td) { td.onclick = function () { td.classList.toggle('open'); }; });
-  $('more').hidden = rows.length <= shown;
+  renderPager(rows.length, pages);
+}
+function renderPager(total, pages) {
+  var el = $('pager'); if (pages <= 1) { el.innerHTML = ''; return; }
+  var start = Math.max(1, Math.min(page - 4, pages - 9)), end = Math.min(pages, start + 9), h = [];
+  h.push('<button type="button" data-p="' + (page - 1) + '"' + (page === 1 ? ' disabled' : '') + ' aria-label="이전 페이지">‹</button>');
+  for (var i = start; i <= end; i++) h.push('<button type="button" data-p="' + i + '"' + (i === page ? ' class="on" aria-current="page"' : '') + '>' + i + '</button>');
+  h.push('<button type="button" data-p="' + (page + 1) + '"' + (page === pages ? ' disabled' : '') + ' aria-label="다음 페이지">›</button>');
+  h.push('<span class="info">' + page + ' / ' + pages + '페이지 · ' + ((page - 1) * PER + 1) + '~' + Math.min(page * PER, total) + '번째</span>');
+  el.innerHTML = h.join('');
+  el.querySelectorAll('button[data-p]').forEach(function (b) { b.onclick = function () { page = +b.getAttribute('data-p'); renderList();
+    var top = $('s6').getBoundingClientRect().top; if (top < 0) window.scrollTo({ top: window.scrollY + top - 10 }); }; });
 }
 
 /* ---------- PPT로 저장 ---------- */
