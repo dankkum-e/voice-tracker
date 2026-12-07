@@ -5,25 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>단꿈에게 말해주세요 접수 현황</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
-@font-face{font-family:'SCoreDream';font-weight:300;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-3Light.woff') format('woff');font-display:swap}
-@font-face{font-family:'SCoreDream';font-weight:400;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-4Regular.woff') format('woff');font-display:swap}
-@font-face{font-family:'SCoreDream';font-weight:500;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-5Medium.woff') format('woff');font-display:swap}
-@font-face{font-family:'SCoreDream';font-weight:700;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-6Bold.woff') format('woff');font-display:swap}
-@font-face{font-family:'SCoreDream';font-weight:800;src:url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/S-CoreDream-7ExtraBold.woff') format('woff');font-display:swap}
 :root{--main:#3E5C8A;--main-d:#2C4266;--light:#B4C2D6;--mid:#7891B5;--soft:#EDF1F6;--point:#E0A43B;--bg:#F6F7F9;--card:#fff;--line:#E6E8EC;--tx:#1F2329;--tx2:#5B6270;--tx3:#9AA0AB}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:'SCoreDream','Malgun Gothic',sans-serif;color:var(--tx);background:var(--bg);font-size:14px}
+body{margin:0;font-family:'Pretendard','Malgun Gothic',sans-serif;color:var(--tx);background:var(--bg);font-size:14px}
 button,select,input{font-family:inherit}
 .app{min-height:100vh}
 .wrap{max-width:1180px;width:100%;margin:0 auto;padding:30px 36px 48px}
 header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:24px;flex-wrap:wrap}
-header h1{margin:0;font-size:26px;font-weight:800;letter-spacing:-.5px}
+header h1{margin:0;font-size:26px;font-weight:700;letter-spacing:-.5px}
 header p{margin:6px 0 0;font-size:13px;color:var(--tx3)}
 .tools{display:flex;align-items:center;gap:8px}
 .tools select{font-size:14px;height:40px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--tx)}
-.btn{font-size:14px;font-weight:500;height:40px;padding:0 16px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--tx)}
+.btn{font-size:14px;font-weight:400;height:40px;padding:0 16px;border-radius:10px;display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--tx)}
 .btn svg{font-size:18px}
 .btn.fill{background:var(--main);border-color:var(--main);color:#fff}
 .btn:disabled{opacity:.6;cursor:wait}
@@ -34,13 +30,13 @@ section.sec{margin-bottom:34px;scroll-margin-top:16px}
 .sh h2{margin:0;font-size:19px;font-weight:700}
 .sh small{font-size:12px;color:var(--tx3)}
 .lead{margin:0 0 14px;font-size:16.5px;line-height:1.6;color:var(--tx)}
-.lead b{font-weight:800;color:var(--main)}
+.lead b{font-weight:700;color:var(--main)}
 .lead em{font-style:normal;font-weight:700;color:var(--point)}
 .kpis{display:grid;grid-template-columns:1.25fr repeat(4,1fr);gap:12px}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px}
 .kpi .lab{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--tx2)}
 .kpi .lab svg{font-size:18px;color:var(--tx3);flex:none}
-.kpi .val{margin-top:12px;font-size:34px;font-weight:800;letter-spacing:-1px;line-height:1.1;color:var(--tx)}
+.kpi .val{margin-top:12px;font-size:34px;font-weight:700;letter-spacing:-1px;line-height:1.1;color:var(--tx)}
 .kpi .val small{font-size:15px;font-weight:700;margin-left:3px;letter-spacing:0}
 .kpi .sub{margin-top:8px;font-size:12px;color:var(--tx3)}
 .kpi.hero{background:var(--main);border-color:var(--main)}
@@ -49,7 +45,7 @@ section.sec{margin-bottom:34px;scroll-margin-top:16px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px}
 .card h3{margin:0 0 12px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px}
-.card h3 .tag{font-size:11px;font-weight:500;color:var(--tx2);background:var(--bg);border-radius:6px;padding:3px 8px}
+.card h3 .tag{font-size:11px;font-weight:400;color:var(--tx2);background:var(--bg);border-radius:6px;padding:3px 8px}
 .card h3 .note{margin-left:auto;font-size:12px;font-weight:400;color:var(--tx3)}
 .chart{position:relative;height:250px}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--tx2);margin:0 0 8px;flex-wrap:wrap}
@@ -58,27 +54,27 @@ section.sec{margin-bottom:34px;scroll-margin-top:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
 .chip{border:1px solid var(--line);background:#fff;color:var(--tx);border-radius:999px;padding:7px 14px;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:baseline;gap:6px}
 .chip:hover{border-color:var(--main)}
-.chip b{font-weight:800;color:var(--main)}
+.chip b{font-weight:400}.chip.big b{font-weight:700;color:var(--main)}
 .chip small{font-size:11px;color:var(--tx3)}
-.chip small.up{color:var(--point);font-weight:700}
+.chip small.up{color:var(--point);font-weight:400}
 .chip.big{font-size:16px;padding:9px 16px;background:var(--soft);border-color:var(--soft)}
 .chip.on{background:var(--main);color:#fff;border-color:var(--main)}.chip.on b,.chip.on small{color:#fff}
 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px}
-th{background:var(--bg);color:var(--tx2);font-weight:500;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{background:var(--bg);color:var(--tx2);font-weight:400;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line)}
 td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .trend th{font-size:12px;padding:8px 10px;text-align:center}.trend th:first-child{text-align:left}
 .trend td{padding:7px 10px;text-align:center;line-height:1.3}.trend td:first-child{text-align:left}
 .trend td.cell{position:relative}.trend td.cell span{position:relative}
 .trend td.cell i{position:absolute;inset:4px 6px;border-radius:5px;background:var(--main)}
-.trend td.sel{font-weight:800;color:var(--main)}
-.trend td.d{font-size:12px;color:var(--tx3)}.trend td.d.up{color:var(--point);font-weight:700}
+.trend td.sel{font-weight:400;color:var(--main)}
+.trend td.d{font-size:12px;color:var(--tx3)}.trend td.d.up{color:var(--point);font-weight:400}
 .kwnote{margin:14px 0 0;font-size:11.5px;color:var(--tx3);line-height:1.6}
 .filters{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap;align-items:center}
 .filters select,.filters input{font-size:13px;height:36px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
 .filters input{width:200px}
 .filters .cnt{margin-left:auto;font-size:13px;color:var(--tx2)}
-td .cat{font-weight:700;color:var(--main)}
-td.sum{font-weight:500}
+td .cat{font-weight:400;color:var(--main)}
+td.sum{font-weight:400}
 td.raw{color:var(--tx2);cursor:pointer}
 td.raw .clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 td.raw.open .clip{display:block;white-space:pre-wrap}
@@ -106,7 +102,7 @@ td.raw.open .clip{display:block;white-space:pre-wrap}
 <main id="main" hidden>
 <section class="sec" id="s1"><div class="sh"><span class="no">01</span><h2>개요</h2><small id="t1"></small></div>
   <p class="lead" id="lead1"></p><div class="kpis" id="kpis"></div>
-  <p class="kwnote"><b>집계 기준</b> · 분류는 고객이 고른 분야가 아니라 내용을 기준으로 다시 정했습니다. 임시저장·중복·의미 없는 입력은 뺐고, 원문 속 이름·아이디·연락처는 ○로 가렸습니다.</p></section>
+  <p class="kwnote"><span>집계 기준</span> · 분류는 고객이 고른 분야가 아니라 내용을 기준으로 다시 정했습니다. 임시저장·중복·의미 없는 입력은 뺐고, 원문 속 이름·아이디·연락처는 ○로 가렸습니다.</p></section>
 <section class="sec" id="s2"><div class="sh"><span class="no">02</span><h2>많이 나온 키워드</h2><small>매달 같은 키워드 목록(21개) 기준</small></div>
   <p class="lead" id="lead2"></p>
   <div class="card"><h3><span id="tK">많이 나온 키워드</span><span class="note">키워드를 누르면 아래 의견 목록이 그 키워드로 걸러집니다</span></h3>
@@ -165,11 +161,11 @@ var pct = function (a, b) { return b ? (100 * a / b).toFixed(1) : '0.0'; };
 var mname = function (id) { var m = DATA.months.find(function (x) { return x.id === id; }); return m ? m.name : id; };
 var label = function (m) { return m.name + (m.note ? '*' : ''); };
 
-Chart.defaults.font.family = "'SCoreDream','Malgun Gothic',sans-serif"; Chart.defaults.font.size = 12; Chart.defaults.color = '#5B6270';
+Chart.defaults.font.family = "'Pretendard','Malgun Gothic',sans-serif"; Chart.defaults.font.size = 12; Chart.defaults.color = '#5B6270';
 var VALS = { id: 'vals', afterDatasetsDraw: function (ch) {
   if (ch.config.type !== 'bar') return;
   var ctx = ch.ctx, hz = ch.options.indexAxis === 'y', st = !!(ch.options.scales.y && ch.options.scales.y.stacked);
-  ctx.save(); ctx.font = "500 11px 'SCoreDream','Malgun Gothic'"; ctx.textBaseline = 'middle';
+  ctx.save(); ctx.font = "400 11px 'Pretendard','Malgun Gothic'"; ctx.textBaseline = 'middle';
   ch.data.datasets.forEach(function (ds, i) {
     var meta = ch.getDatasetMeta(i); if (meta.hidden) return;
     meta.data.forEach(function (el, j) {
@@ -377,7 +373,7 @@ function savePpt() {
 }
 function buildPpt() {
   var S = stats(), ms = DATA.months, win = ms.slice(-12), labs = win.map(label);
-  var FB = 'S-Core Dream 6 Bold', FR = 'S-Core Dream 4 Regular', FX = 'S-Core Dream 7 ExtraBold';
+  var FB = 'Pretendard SemiBold', FR = 'Pretendard', FX = 'Pretendard ExtraBold';
   var BL = THEME.main.slice(1), LT = THEME.light.slice(1), GY = GRY.slice(1), PANEL = 'F4F5F7', LINE = 'E3E5EA', T1 = '333333', T2 = '595959', T3 = '8C8C8C';
   var title = S.all ? '전체 기간' : S.cur.id.slice(0, 4) + '년 ' + S.cur.name;
   var pres = new PptxGenJS(); pres.layout = 'LAYOUT_WIDE'; pres.title = '단꿈에게 말해주세요 ' + title + ' 접수 현황';
